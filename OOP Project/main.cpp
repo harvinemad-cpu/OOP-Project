@@ -12,13 +12,13 @@
 
 using namespace std;
 
-// ---------- بيانات النظام ----------
+// System Data
 vector<Patient> patients;
 vector<Doctor>  doctors;
 vector<Room>    rooms;
 vector<Bill>    bills;
 
-// ---------- دوال مساعدة ----------
+// Helper Functions
 static Patient* findPatientById(int id) {
     if (patients.empty()) return nullptr;
     return Patient::findPatient(patients.data(), static_cast<int>(patients.size()), id);
@@ -31,7 +31,7 @@ static bool doctorExists(int id) {
     return false;
 }
 
-// ---------- قايمة المرضى ----------
+// list of patients
 static void patientsMenu() {
     int choice;
     do {
@@ -84,7 +84,7 @@ static void patientsMenu() {
     } while (choice != 0);
 }
 
-// ---------- قايمة الدكاترة ----------
+// List of Doctors
 static void doctorsMenu() {
     int choice;
     do {
@@ -115,7 +115,7 @@ static void doctorsMenu() {
     } while (choice != 0);
 }
 
-// ---------- قايمة الغرف ----------
+// List of Rooms
 static void roomsMenu() {
     int choice;
     do {
@@ -136,7 +136,7 @@ static void roomsMenu() {
     } while (choice != 0);
 }
 
-// ---------- قايمة الفواتير ----------
+// List of Invoices
 static void billingMenu() {
     int choice;
     do {
@@ -155,7 +155,7 @@ static void billingMenu() {
     } while (choice != 0);
 }
 
-// ---------- قايمة المواعيد ----------
+// List of appointments
 static void appointmentsMenu() {
     int choice;
     do {
@@ -193,7 +193,6 @@ static void appointmentsMenu() {
     } while (choice != 0);
 }
 
-// ---------- main ----------
 int main() {
     int choice;
     do {
